@@ -574,6 +574,73 @@ footer a{transition:color .2s}
 footer a:hover{color:#fff}
 footer nav{display:flex;flex-wrap:wrap;gap:14px}
 
+
+/* ===== visual layer ===== */
+.sec{overflow:clip}
+.sec>.wrap{position:relative;z-index:1}
+.band-wrap{overflow:hidden;padding:20px 0;position:relative;z-index:3;margin:-20px 0}
+.band{background:var(--sky-2);color:#fff;padding:12px 0;rotate:-1.6deg;margin:0 -30px;box-shadow:var(--sh-s)}
+.band.o{background:var(--orange);rotate:1.3deg}
+.band.r{background:var(--red);rotate:-1.2deg}
+.band .trk{display:flex;gap:30px;width:max-content;animation:mq 38s linear infinite}
+.band.o .trk{animation-direction:reverse;animation-duration:44s}
+.band span{display:inline-flex;align-items:center;gap:10px;font:700 22px/1 Oswald,sans-serif;white-space:nowrap}
+.band span em{font-style:normal;color:var(--sand)}
+.band.o span em,.band.r span em{color:#fff;opacity:.75}
+.band img{width:40px;height:40px;object-fit:contain}
+.band i{font-style:normal;font-size:26px;line-height:1}
+@keyframes mq{to{transform:translateX(-50%)}}
+.wv{position:absolute;left:0;right:0;bottom:-1px;height:34px;overflow:hidden;pointer-events:none;z-index:2}
+.wv svg{display:block;width:200%;height:100%;animation:mq 16s linear infinite}
+.prop{position:absolute;pointer-events:none;z-index:0;filter:drop-shadow(0 12px 14px rgba(11,95,128,.18));animation:bob 6.5s ease-in-out infinite}
+@media(max-width:699px){.prop{transform-origin:center}.prop.sm-hide{display:none}}
+.bub .be{display:inline-block;font-size:22px;margin-right:6px;vertical-align:-3px}
+.chat .bub:nth-child(2){transition-delay:.08s}.chat .bub:nth-child(3){transition-delay:.12s}.chat .bub:nth-child(4){transition-delay:.16s}
+.tile{position:relative;overflow:hidden;padding-right:84px}
+.tile .tst{position:absolute;right:-6px;bottom:-6px;width:86px;height:86px;object-fit:contain;transition:scale .3s,rotate .3s}
+.tile:hover .tst{scale:1.12;rotate:-8deg}
+@media(max-width:899px){.tile{padding-right:18px;padding-bottom:70px}.tile .tst{width:70px;height:70px}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{background:var(--sand-l);border-radius:22px;padding:16px;display:flex;align-items:center;gap:12px;transition:translate .2s}
+.stat:hover{translate:0 -3px}
+.stat b{display:block;font:700 clamp(30px,7vw,44px)/1 Oswald,sans-serif;color:var(--orange)}
+.stat small{display:block;font-size:14px;color:var(--ink-2)}
+.stat .e{font-size:34px;line-height:1}
+.flow{position:relative;padding-left:40px}
+.fn{grid-template-columns:auto 1fr auto}
+.fn .icq{width:38px;height:38px;border-radius:11px}
+.fn .icq .ic{width:20px;height:20px}
+@media(max-width:599px){.fn{grid-template-columns:auto 1fr;gap:6px 12px}.fn .out{grid-column:2}}
+.fn q{white-space:normal}
+.ptr{position:absolute;left:0;top:0;font-size:28px;line-height:1;transition:top .45s cubic-bezier(.3,1.4,.5,1)}
+.herd{display:flex;align-items:center;gap:6px;margin:4px 0 12px;min-height:40px;font-size:30px;line-height:1;flex-wrap:wrap}
+.herd i{font-style:normal;font-size:20px;opacity:.85;margin:0 4px}
+.herd span{display:inline-block;animation:herd 4s ease-in-out infinite}
+.herd span:nth-of-type(2){animation-delay:.25s}.herd span:nth-of-type(3){animation-delay:.5s}.herd span:nth-of-type(4){animation-delay:.75s}
+@keyframes herd{0%,8%{transform:scale(0) rotate(-20deg)}18%,82%{transform:scale(1) rotate(0)}92%,100%{transform:scale(0) rotate(20deg)}}
+.snd{position:relative}
+.snd .eq{position:absolute;right:14px;top:16px;display:flex;gap:3px;align-items:flex-end;height:22px}
+.snd .eq i{display:block;width:4px;height:100%;border-radius:3px;background:var(--sky-m);transform-origin:50% 100%;transform:scaleY(.3)}
+.snd.play .eq i{background:var(--orange);animation:eq .5s ease-in-out infinite alternate}
+.snd.play .eq i:nth-child(2){animation-delay:.12s}.snd.play .eq i:nth-child(3){animation-delay:.24s}.snd.play .eq i:nth-child(4){animation-delay:.08s}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.ch-r .em{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:var(--sky-l);font-size:26px;flex:none;transition:rotate .3s}
+.ch-r:hover .em{rotate:-10deg}
+.qz{position:relative}
+.mascot{position:absolute;right:14px;top:-58px;width:92px;height:auto;z-index:2;filter:drop-shadow(0 10px 12px rgba(0,0,0,.18))}
+.mascot.yay{animation:yay .7s cubic-bezier(.3,1.6,.5,1)}
+.mascot.nope{animation:nope .5s ease-in-out}
+@keyframes yay{0%{transform:translateY(0)}40%{transform:translateY(-26px) rotate(-8deg)}100%{transform:translateY(0)}}
+@keyframes nope{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px) rotate(-6deg)}75%{transform:translateX(10px) rotate(6deg)}}
+.stop .se{font-size:26px;line-height:1}
+.stop .top{display:flex;align-items:center;justify-content:space-between}
+.wc img{transition:rotate .3s,scale .3s}
+.wc:hover img{rotate:8deg;scale:1.08}
+.panel .pst{position:absolute;right:12px;top:12px;width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.hero .s3{width:clamp(80px,10vw,130px);left:52%;top:14%;animation-delay:-3.5s}
+@media(max-width:899px){.hero .s3{display:none}}
+
 /* reveal */
 .rv{transition:transform .7s cubic-bezier(.2,1,.3,1),opacity .7s}
 html.js .rv:not(.in){transform:translateY(26px)}
@@ -683,6 +750,7 @@ html.js .rv:not(.in){transform:translateY(26px)}
   <div class="shade"></div>
   <img class="stk s1" src="media/t-fuchs.webp" alt="" width="320" height="375">
   <img class="stk s2" src="media/t-pinguin.webp" alt="" width="320" height="373">
+  <img class="stk s3" src="media/t-katze.webp" alt="" width="320" height="369">
   <div class="wrap">
     <span class="script">Добро пожаловать в зоопарк</span>
     <h1 class="h1" lang="de">Tie<span>re</span></h1>
@@ -697,21 +765,23 @@ html.js .rv:not(.in){transform:translateY(26px)}
       <span class="pill"><svg class="ic"><use href="#i-volume-2"/></svg>80+ слов с озвучкой</span>
     </div>
   </div>
+  <div class="wv" aria-hidden="true"><svg viewBox="0 0 2880 60" preserveAspectRatio="none"><path d="M0 30 Q 180 6 360 30 T 720 30 T 1080 30 T 1440 30 T 1800 30 T 2160 30 T 2520 30 T 2880 30 V60 H0Z" fill="#ffffff"/></svg></div>
 </section>
+<div class="band-wrap" aria-hidden="true"><div class="band "><div class="trk"><span><img src="media/t-hund.webp" alt="" width="40" height="40"><em>der</em> Hund</span><span><img src="media/t-katze.webp" alt="" width="40" height="40"><em>die</em> Katze</span><span><img src="media/t-fuchs.webp" alt="" width="40" height="40"><em>der</em> Fuchs</span><span><img src="media/t-eule.webp" alt="" width="40" height="40"><em>die</em> Eule</span><span><img src="media/t-frosch.webp" alt="" width="40" height="40"><em>der</em> Frosch</span><span><img src="media/t-delfin.webp" alt="" width="40" height="40"><em>der</em> Delfin</span><span><img src="media/t-maus.webp" alt="" width="40" height="40"><em>die</em> Maus</span><span><img src="media/t-pinguin.webp" alt="" width="40" height="40"><em>der</em> Pinguin</span><span><img src="media/t-biene.webp" alt="" width="40" height="40"><em>die</em> Biene</span><span><img src="media/t-baer.webp" alt="" width="40" height="40"><em>der</em> Bär</span><span><img src="media/t-elefant.webp" alt="" width="40" height="40"><em>der</em> Elefant</span><span><img src="media/t-schildkroete.webp" alt="" width="40" height="40"><em>die</em> Schildkröte</span><span><img src="media/t-hund.webp" alt="" width="40" height="40"><em>der</em> Hund</span><span><img src="media/t-katze.webp" alt="" width="40" height="40"><em>die</em> Katze</span><span><img src="media/t-fuchs.webp" alt="" width="40" height="40"><em>der</em> Fuchs</span><span><img src="media/t-eule.webp" alt="" width="40" height="40"><em>die</em> Eule</span><span><img src="media/t-frosch.webp" alt="" width="40" height="40"><em>der</em> Frosch</span><span><img src="media/t-delfin.webp" alt="" width="40" height="40"><em>der</em> Delfin</span><span><img src="media/t-maus.webp" alt="" width="40" height="40"><em>die</em> Maus</span><span><img src="media/t-pinguin.webp" alt="" width="40" height="40"><em>der</em> Pinguin</span><span><img src="media/t-biene.webp" alt="" width="40" height="40"><em>die</em> Biene</span><span><img src="media/t-baer.webp" alt="" width="40" height="40"><em>der</em> Bär</span><span><img src="media/t-elefant.webp" alt="" width="40" height="40"><em>der</em> Elefant</span><span><img src="media/t-schildkroete.webp" alt="" width="40" height="40"><em>die</em> Schildkröte</span></div></div></div>
 
 <section class="sec white" id="story" data-toc="Как я встретил пингвина">
   <div class="wrap story-grid">
     <div>
       <div class="sec-head"><h2 class="h2 rv">Пингвин <em>мужского</em> рода</h2></div>
       <div class="chat" id="chat">
-        <p style="margin:0" class="bub rv">Пошёл в Tierpark. Взял с собой немецкий.</p>
-        <p style="margin:0" class="bub rv"><small>Мальчик у вольера</small><span lang="de">Papa, guck mal! Der Pinguin!</span></p>
+        <p style="margin:0" class="bub rv"><span class="be" aria-hidden="true">🎟️</span>Пошёл в Tierpark. Взял с собой немецкий.</p>
+        <p style="margin:0" class="bub rv"><small>Мальчик у вольера</small><span class="be" aria-hidden="true">🐧</span><span lang="de">Papa, guck mal! Der Pinguin!</span></p>
         <p style="margin:0" class="bub me rv"><small>Я, про себя</small>Почему der? Он что, мужик?</p>
-        <p style="margin:0" class="bub rv">Иду дальше. Табличка: <b lang="de">die Giraffe</b>. Жираф стал женщиной.</p>
-        <p style="margin:0" class="bub rv">Дальше <b lang="de">das Pferd</b>. Лошадь вообще стала оно.</p>
-        <p style="margin:0" class="bub sign rv">Табличка у белки: <span lang="de">das Eichhörnchen</span>. Белка. Оно. Айххёрнхен.</p>
+        <p style="margin:0" class="bub rv"><span class="be" aria-hidden="true">🦒</span>Иду дальше. Табличка: <b lang="de">die Giraffe</b>. Жираф стал женщиной.</p>
+        <p style="margin:0" class="bub rv"><span class="be" aria-hidden="true">🐎</span>Дальше <b lang="de">das Pferd</b>. Лошадь вообще стала оно.</p>
+        <p style="margin:0" class="bub sign rv"><span class="be" aria-hidden="true">🐿️</span>Табличка у белки: <span lang="de">das Eichhörnchen</span>. Белка. Оно. Айххёрнхен.</p>
         <p style="margin:0" class="bub me rv"><small>Я, вслух</small>Ладно. Сейчас разберусь.</p>
-        <p style="margin:0" class="bub rv">Разбирался неделю. Пиздец, а не неделя. Расскажу, чтобы вы её не теряли.</p>
+        <p style="margin:0" class="bub rv"><span class="be" aria-hidden="true">📚</span>Разбирался неделю. Пиздец, а не неделя. Расскажу, чтобы вы её не теряли.</p>
       </div>
     </div>
     <div class="zoo-sign rv" aria-label="Таблички в зоопарке">
@@ -737,12 +807,18 @@ html.js .rv:not(.in){transform:translateY(26px)}
     <div class="sec-head"><span class="num-badge">01</span><h2 class="h2 rv">Что это: <span lang="de">das Tier</span></h2>
       <p class="sub rv">Tier значит животное. Tiere значит животные. Весь зоопарк делится на шесть вольеров. Немцы любят порядок даже у зверей.</p></div>
     <div class="tiles">
-      <div class="tile rv"><span class="icq"><svg class="ic"><use href="#i-squirrel"/></svg></span><b lang="de">Säugetiere</b><span>млекопитающие: от мыши до слона</span></div>
-      <div class="tile rv"><span class="icq"><svg class="ic"><use href="#i-bird"/></svg></span><b lang="de">Vögel</b><span>птицы: der Vogel, die Vögel</span></div>
-      <div class="tile rv"><span class="icq"><svg class="ic"><use href="#i-bug"/></svg></span><b lang="de">Insekten</b><span>насекомые и прочая мелочь</span></div>
-      <div class="tile rv"><span class="icq"><svg class="ic"><use href="#i-house"/></svg></span><b lang="de">Haustiere</b><span>домашние: Haus + Tiere</span></div>
-      <div class="tile rv"><span class="icq"><svg class="ic"><use href="#i-turtle"/></svg></span><b lang="de">Reptilien</b><span>рептилии и лягушки</span></div>
-      <div class="tile rv"><span class="icq"><svg class="ic"><use href="#i-waves"/></svg></span><b lang="de">Meerestiere</b><span>морские: Meer + Tiere</span></div>
+      <div class="tile rv"><span class="icq"><svg class="ic"><use href="#i-squirrel"/></svg></span><b lang="de">Säugetiere</b><span>млекопитающие: от мыши до слона</span><img class="tst" src="media/t-baer.webp" alt="" width="86" height="86" loading="lazy"></div>
+      <div class="tile rv"><span class="icq"><svg class="ic"><use href="#i-bird"/></svg></span><b lang="de">Vögel</b><span>птицы: der Vogel, die Vögel</span><img class="tst" src="media/t-eule.webp" alt="" width="86" height="86" loading="lazy"></div>
+      <div class="tile rv"><span class="icq"><svg class="ic"><use href="#i-bug"/></svg></span><b lang="de">Insekten</b><span>насекомые и прочая мелочь</span><img class="tst" src="media/t-biene.webp" alt="" width="86" height="86" loading="lazy"></div>
+      <div class="tile rv"><span class="icq"><svg class="ic"><use href="#i-house"/></svg></span><b lang="de">Haustiere</b><span>домашние: Haus + Tiere</span><img class="tst" src="media/t-hund.webp" alt="" width="86" height="86" loading="lazy"></div>
+      <div class="tile rv"><span class="icq"><svg class="ic"><use href="#i-turtle"/></svg></span><b lang="de">Reptilien</b><span>рептилии и лягушки</span><img class="tst" src="media/t-schildkroete.webp" alt="" width="86" height="86" loading="lazy"></div>
+      <div class="tile rv"><span class="icq"><svg class="ic"><use href="#i-waves"/></svg></span><b lang="de">Meerestiere</b><span>морские: Meer + Tiere</span><img class="tst" src="media/t-delfin.webp" alt="" width="86" height="86" loading="lazy"></div>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><span class="e" aria-hidden="true">🦁</span><div><b class="count" data-to="88">88</b><small>зверей в словаре</small></div></div>
+      <div class="stat rv"><span class="e" aria-hidden="true">🏝️</span><div><b class="count" data-to="7">7</b><small>вольеров по темам</small></div></div>
+      <div class="stat rv"><span class="e" aria-hidden="true">🧩</span><div><b class="count" data-to="12">12</b><small>склеенных зверей</small></div></div>
+      <div class="stat rv"><span class="e" aria-hidden="true">🔊</span><div><b class="count" data-to="12">12</b><small>звуков зверей</small></div></div>
     </div>
     <div class="big-rule rv">
       <span class="w"><span class="das">das</span> <span lang="de">Tier</span></span>
@@ -753,6 +829,7 @@ html.js .rv:not(.in){transform:translateY(26px)}
 </section>
 
 <section class="sec sand" id="why" data-toc="Зачем это знать">
+  <img class="prop" src="media/o-stern.webp" alt="" aria-hidden="true" style="right:-18px;top:30px;width:clamp(70px,10vw,130px)" loading="lazy">
   <div class="wrap">
     <div class="sec-head"><span class="num-badge">02</span><h2 class="h2 rv">Зачем тебе <em>звери</em>, если ты не зоолог</h2>
       <p class="sub rv">Животные вылезают в самых неожиданных местах. Чаще всего там, где ты к ним не готов.</p></div>
@@ -763,9 +840,11 @@ html.js .rv:not(.in){transform:translateY(26px)}
       <article class="wc r rv"><img src="media/t-elefant.webp" alt="" width="120" height="114"><h3>Ребёнок в зоопарке</h3><p>Ребёнок тычет пальцем и спрашивает, как это по-немецки. Молчать у вольера с бегемотом обидно.</p><span class="de" lang="de">Das ist ein Nilpferd.<button class="say" type="button" data-say="Das ist ein Nilpferd." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></span></article>
     </div>
   </div>
+  <div class="wv" aria-hidden="true"><svg viewBox="0 0 2880 60" preserveAspectRatio="none"><path d="M0 30 Q 180 6 360 30 T 720 30 T 1080 30 T 1440 30 T 1800 30 T 2160 30 T 2520 30 T 2880 30 V60 H0Z" fill="#E4F4FD"/></svg></div>
 </section>
 
 <section class="sec sky" id="lex" data-toc="Словарь: 80+ зверей">
+  <img class="prop sm-hide" src="media/o-muschel.webp" alt="" aria-hidden="true" style="left:-20px;top:40px;width:clamp(60px,8vw,110px);animation-delay:-2s" loading="lazy">
   <div class="wrap">
     <div class="sec-head"><span class="num-badge">03</span><h2 class="h2 rv">Словарь: <em>80+ зверей</em> с артиклем</h2>
       <p class="sub rv">Тапни карточку. Сзади множественное число, пример и озвучка. Слово без артикля не учим. Совсем.</p></div>
@@ -786,12 +865,12 @@ html.js .rv:not(.in){transform:translateY(26px)}
     <div class="sec-head"><span class="num-badge">04</span><h2 class="h2 rv">Артикль по <em>хвосту</em> слова</h2>
       <p class="sub rv">Сто процентов правил нет, немецкий тут местами охренел. Но есть четыре вопроса, которые закрывают больше половины зоопарка. Задаёшь их по очереди. Сверху вниз.</p></div>
     <div class="flow-word" aria-live="polite"><span id="flowWord" lang="de">Eichhörnchen</span><span class="ans" id="flowAns"></span></div>
-    <div class="flow" id="flow">
-      <div class="fn" data-k="chen"><q>Хвост -chen?</q><span class="out"><span class="chip-art das">das</span>всегда</span></div>
-      <div class="fn" data-k="tier"><q>Хвост -tier?</q><span class="out"><span class="chip-art das">das</span>как das Tier</span></div>
-      <div class="fn" data-k="comp"><q>Слово склеено из двух?</q><span class="out">артикль хвоста</span></div>
-      <div class="fn" data-k="e"><q>Хвост -e?</q><span class="out"><span class="chip-art die">die</span>чаще всего</span></div>
-      <div class="fn" data-k="else"><q>Ничего не подошло?</q><span class="out">учи с артиклем</span></div>
+    <div class="flow" id="flow"><span class="ptr" id="flowPtr" aria-hidden="true">🐾</span>
+      <div class="fn" data-k="chen"><span class="icq"><svg class="ic"><use href="#i-sparkles"/></svg></span><q>Хвост <span class="nb">-chen?</span></q><span class="out"><span class="chip-art das">das</span>всегда</span></div>
+      <div class="fn" data-k="tier"><span class="icq"><svg class="ic"><use href="#i-paw-print"/></svg></span><q>Хвост <span class="nb">-tier?</span></q><span class="out"><span class="chip-art das">das</span>как das Tier</span></div>
+      <div class="fn" data-k="comp"><span class="icq"><svg class="ic"><use href="#i-puzzle"/></svg></span><q>Слово склеено из двух?</q><span class="out">артикль хвоста</span></div>
+      <div class="fn" data-k="e"><span class="icq"><svg class="ic"><use href="#i-tag"/></svg></span><q>Хвост <span class="nb">-e?</span></q><span class="out"><span class="chip-art die">die</span>чаще всего</span></div>
+      <div class="fn" data-k="else"><span class="icq"><svg class="ic"><use href="#i-book-open"/></svg></span><q>Ничего не подошло?</q><span class="out">учи с артиклем</span></div>
     </div>
     <div class="flow-ctl" id="flowCtl"></div>
     <div class="callout">
@@ -812,26 +891,28 @@ html.js .rv:not(.in){transform:translateY(26px)}
     </div>
     <p class="hint"><svg class="ic"><use href="#i-lightbulb"/></svg>Seehund дословно морская собака. По факту тюлень. Немцы посмотрели на тюленя и решили: ну собака же, только мокрая.</p>
   </div>
+  <div class="wv" aria-hidden="true"><svg viewBox="0 0 2880 60" preserveAspectRatio="none"><path d="M0 30 Q 180 6 360 30 T 720 30 T 1080 30 T 1440 30 T 1800 30 T 2160 30 T 2520 30 T 2880 30 V60 H0Z" fill="#ffffff"/></svg></div>
 </section>
 
 <section class="sec white" id="plural" data-toc="Множественное число">
+  <img class="prop" src="media/o-palme.webp" alt="" aria-hidden="true" style="right:-30px;top:20px;width:clamp(90px,13vw,170px);animation-delay:-1s" loading="lazy">
   <div class="wrap">
     <div class="sec-head"><span class="num-badge">06</span><h2 class="h2 rv">Много зверей: <em>пять способов</em></h2>
       <p class="sub rv">Один волк ещё der. Стая волков уже die. А хвост у слова меняется по одной из пяти схем.</p></div>
     <div class="panels">
-      <article class="panel p1 rv"><span class="tag">+e, часто с умляутом</span><p class="morph"><span class="flip" data-from="der Wolf" data-to="die Wölfe" lang="de"></span></p>
+      <article class="panel p1 rv"><span class="tag">+e, часто с умляутом</span><p class="morph"><span class="flip" data-from="der Wolf" data-to="die Wölfe" lang="de"></span></p><div class="herd" aria-hidden="true"><b>🐺</b><i>→</i><span>🐺</span><span>🐺</span><span>🐺</span><span>🐺</span></div>
         <ul><li><b lang="de">der Fuchs</b><span lang="de">die Füchse</span></li><li><b lang="de">der Hund</b><span lang="de">die Hunde</span></li><li><b lang="de">die Maus</b><span lang="de">die Mäuse</span></li><li><b lang="de">das Schaf</b><span lang="de">die Schafe</span></li></ul>
         <p class="note">Короткие слова. Немцам мало просто добавить -e, они ещё ставят точки над гласной. Нахрена, не спрашивай.</p></article>
-      <article class="panel p2 rv"><span class="tag">+n / +en</span><p class="morph"><span class="flip" data-from="die Katze" data-to="die Katzen" lang="de"></span></p>
+      <article class="panel p2 rv"><span class="tag">+n / +en</span><p class="morph"><span class="flip" data-from="die Katze" data-to="die Katzen" lang="de"></span></p><div class="herd" aria-hidden="true"><b>🐈</b><i>→</i><span>🐈</span><span>🐈</span><span>🐈</span><span>🐈</span></div>
         <ul><li><b lang="de">die Giraffe</b><span lang="de">die Giraffen</span></li><li><b lang="de">die Biene</b><span lang="de">die Bienen</span></li><li><b lang="de">der Löwe</b><span lang="de">die Löwen</span></li><li><b lang="de">der Bär</b><span lang="de">die Bären</span></li></ul>
         <p class="note">Почти все die на -e. Плюс те самые мужики на -e.</p></article>
-      <article class="panel p3 rv"><span class="tag">+er, с умляутом</span><p class="morph"><span class="flip" data-from="das Huhn" data-to="die Hühner" lang="de"></span></p>
+      <article class="panel p3 rv"><span class="tag">+er, с умляутом</span><p class="morph"><span class="flip" data-from="das Huhn" data-to="die Hühner" lang="de"></span></p><div class="herd" aria-hidden="true"><b>🐔</b><i>→</i><span>🐔</span><span>🐔</span><span>🐔</span><span>🐔</span></div>
         <ul><li><b lang="de">das Lamm</b><span lang="de">die Lämmer</span></li><li><b lang="de">das Nashorn</b><span lang="de">die Nashörner</span></li><li><b lang="de">das Einhorn</b><span lang="de">die Einhörner</span></li><li><b lang="de">der Wurm</b><span lang="de">die Würmer</span></li></ul>
         <p class="note">Любимая схема среднего рода. Звучит толсто. Hühner, Lämmer.</p></article>
-      <article class="panel p4 rv"><span class="tag">+s, иностранцы</span><p class="morph"><span class="flip" data-from="das Känguru" data-to="die Kängurus" lang="de"></span></p>
+      <article class="panel p4 rv"><span class="tag">+s, иностранцы</span><p class="morph"><span class="flip" data-from="das Känguru" data-to="die Kängurus" lang="de"></span></p><div class="herd" aria-hidden="true"><b>🦘</b><i>→</i><span>🦘</span><span>🦘</span><span>🦘</span><span>🦘</span></div>
         <ul><li><b lang="de">der Koala</b><span lang="de">die Koalas</span></li><li><b lang="de">das Zebra</b><span lang="de">die Zebras</span></li><li><b lang="de">der Panda</b><span lang="de">die Pandas</span></li><li><b lang="de">der Gorilla</b><span lang="de">die Gorillas</span></li></ul>
         <p class="note">Приехал из Австралии или Африки и кончается на гласную? Просто -s. Как в английском.</p></article>
-      <article class="panel p5 rv"><span class="tag">ничего не меняется</span><p class="morph"><span class="flip" data-from="der Igel" data-to="die Igel" lang="de"></span></p>
+      <article class="panel p5 rv"><span class="tag">ничего не меняется</span><p class="morph"><span class="flip" data-from="der Igel" data-to="die Igel" lang="de"></span></p><div class="herd" aria-hidden="true"><b>🦔</b><i>→</i><span>🦔</span><span>🦔</span><span>🦔</span><span>🦔</span></div>
         <ul><li><b lang="de">der Hamster</b><span lang="de">die Hamster</span></li><li><b lang="de">der Tiger</b><span lang="de">die Tiger</span></li><li><b lang="de">das Kaninchen</b><span lang="de">die Kaninchen</span></li><li><b lang="de">der Vogel</b><span lang="de">die Vögel</span></li></ul>
         <p class="note">Хвост на -el, -er, -chen. Меняется только артикль. Иногда умляут, как у Vögel.</p></article>
     </div>
@@ -846,7 +927,9 @@ html.js .rv:not(.in){transform:translateY(26px)}
   </div>
 </section>
 
+<div class="band-wrap" aria-hidden="true"><div class="band o"><div class="trk"><span><i>🐺🐺</i>die Wölfe</span><span><i>🐭🐭</i>die Mäuse</span><span><i>🐔🐔</i>die Hühner</span><span><i>🦘🦘</i>die Kängurus</span><span><i>🦔🦔</i>die Igel</span><span><i>🦊🦊</i>die Füchse</span><span><i>🐑🐑</i>die Schafe</span><span><i>🦢🦢</i>die Schwäne</span><span><i>🐄🐄</i>die Kühe</span><span><i>🦓🦓</i>die Zebras</span><span><i>🐺🐺</i>die Wölfe</span><span><i>🐭🐭</i>die Mäuse</span><span><i>🐔🐔</i>die Hühner</span><span><i>🦘🦘</i>die Kängurus</span><span><i>🦔🦔</i>die Igel</span><span><i>🦊🦊</i>die Füchse</span><span><i>🐑🐑</i>die Schafe</span><span><i>🦢🦢</i>die Schwäne</span><span><i>🐄🐄</i>die Kühe</span><span><i>🦓🦓</i>die Zebras</span></div></div></div>
 <section class="sec sky" id="family" data-toc="Семьи: папа, мама, детёныш">
+  <img class="prop" src="media/o-eimer.webp" alt="" aria-hidden="true" style="right:-10px;bottom:40px;width:clamp(64px,8vw,110px);animation-delay:-3s" loading="lazy">
   <div class="wrap">
     <div class="sec-head"><span class="num-badge">07</span><h2 class="h2 rv">Папа der, мама die, <em>ребёнок das</em></h2>
       <p class="sub rv">У домашних зверей в немецком целые семьи. И в каждой семье одинаковый расклад.</p></div>
@@ -869,6 +952,7 @@ html.js .rv:not(.in){transform:translateY(26px)}
   </div>
 </section>
 
+<div class="band-wrap" aria-hidden="true"><div class="band r"><div class="trk"><span><i>🐕</i>wau wau</span><span><i>🐈</i>miau</span><span><i>🐄</i>muh</span><span><i>🐓</i>kikeriki</span><span><i>🦆</i>quak quak</span><span><i>🐑</i>mäh</span><span><i>🐝</i>summ summ</span><span><i>🦉</i>schuhu</span><span><i>🫏</i>iah</span><span><i>🐖</i>grunz</span><span><i>🐕</i>wau wau</span><span><i>🐈</i>miau</span><span><i>🐄</i>muh</span><span><i>🐓</i>kikeriki</span><span><i>🦆</i>quak quak</span><span><i>🐑</i>mäh</span><span><i>🐝</i>summ summ</span><span><i>🦉</i>schuhu</span><span><i>🫏</i>iah</span><span><i>🐖</i>grunz</span></div></div></div>
 <section class="sec sea" id="traitors" style="background-image:url('media/bg-sea.webp')" data-toc="Предатели рода">
   <div class="wrap">
     <div class="sec-head"><span class="num-badge">09</span><h2 class="h2 rv">Предатели <em>рода</em></h2>
@@ -895,9 +979,11 @@ html.js .rv:not(.in){transform:translateY(26px)}
     </div>
     <p class="hint"><svg class="ic"><use href="#i-ear"/></svg>Нет зверя? Ich habe kein Haustier. Или во множественном: Wir haben keine Haustiere. Фраза для Vermieter и для экзамена.</p>
   </div>
+  <div class="wv" aria-hidden="true"><svg viewBox="0 0 2880 60" preserveAspectRatio="none"><path d="M0 30 Q 180 6 360 30 T 720 30 T 1080 30 T 1440 30 T 1800 30 T 2160 30 T 2520 30 T 2880 30 V60 H0Z" fill="#ffffff"/></svg></div>
 </section>
 
 <section class="sec white" id="exceptions" data-toc="Исключения и подставы">
+  <img class="prop sm-hide" src="media/o-ring.webp" alt="" aria-hidden="true" style="left:-26px;top:36px;width:clamp(70px,9vw,120px);animation-delay:-4s" loading="lazy">
   <div class="wrap">
     <div class="sec-head"><span class="num-badge">11</span><h2 class="h2 rv">Исключения и <em>подставы</em></h2>
       <p class="sub rv">Без них немецкий был бы слишком добрым. Шесть штук, которые ловят даже продвинутых.</p></div>
@@ -927,31 +1013,34 @@ html.js .rv:not(.in){transform:translateY(26px)}
       </div>
     </div>
   </div>
+  <div class="wv" aria-hidden="true"><svg viewBox="0 0 2880 60" preserveAspectRatio="none"><path d="M0 30 Q 180 6 360 30 T 720 30 T 1080 30 T 1440 30 T 1800 30 T 2160 30 T 2520 30 T 2880 30 V60 H0Z" fill="#ffffff"/></svg></div>
 </section>
 
 <section class="sec white" id="cheat" data-toc="Итог: шпаргалка">
+  <img class="prop" src="media/o-brille.webp" alt="" aria-hidden="true" style="right:-14px;top:40px;width:clamp(80px,11vw,150px);animation-delay:-2.5s" loading="lazy">
   <div class="wrap">
     <div class="sec-head"><span class="num-badge">13</span><h2 class="h2 rv">Итог: <em>шпаргалка</em></h2>
       <p class="sub rv">Сохрани и проверь себя. Всё, что выше, в восьми строках.</p></div>
     <div class="cheat">
-      <div class="ch-r rv"><span class="k">-chen</span><span class="ar">→</span><span class="v"><span class="das">das</span> <span lang="de">Kaninchen</span><small>маленькое всегда оно</small></span></div>
-      <div class="ch-r rv"><span class="k">-tier</span><span class="ar">→</span><span class="v"><span class="das">das</span> <span lang="de">Faultier</span><small>потому что das Tier</small></span></div>
-      <div class="ch-r rv"><span class="k">склейка</span><span class="ar">→</span><span class="v">артикль хвоста<small>der Bär → der Waschbär</small></span></div>
-      <div class="ch-r rv"><span class="k">-e</span><span class="ar">→</span><span class="v"><span class="die">die</span> <span lang="de">Giraffe</span><small>но der Affe, der Löwe, der Hase</small></span></div>
-      <div class="ch-r rv"><span class="k">много</span><span class="ar">→</span><span class="v">всегда <span class="die">die</span><small>die Wölfe, die Mäuse</small></span></div>
-      <div class="ch-r rv"><span class="k">иностранец</span><span class="ar">→</span><span class="v">мн. ч. на -s<small>die Kängurus, die Zebras</small></span></div>
-      <div class="ch-r rv"><span class="k">детёныш</span><span class="ar">→</span><span class="v"><span class="das">das</span> <span lang="de">Kalb</span><small>кроме der Welpe</small></span></div>
-      <div class="ch-r rv"><span class="k">haben</span><span class="ar">→</span><span class="v" lang="de">einen Hund, eine Katze, ein Kaninchen<small lang="ru">мужик на -e: den Affen</small></span></div>
+      <div class="ch-r rv"><span class="em" aria-hidden="true">🐰</span><span class="k">-chen</span><span class="ar">→</span><span class="v"><span class="das">das</span> <span lang="de">Kaninchen</span><small>маленькое всегда оно</small></span></div>
+      <div class="ch-r rv"><span class="em" aria-hidden="true">🦥</span><span class="k">-tier</span><span class="ar">→</span><span class="v"><span class="das">das</span> <span lang="de">Faultier</span><small>потому что das Tier</small></span></div>
+      <div class="ch-r rv"><span class="em" aria-hidden="true">🦝</span><span class="k">склейка</span><span class="ar">→</span><span class="v">артикль хвоста<small>der Bär → der Waschbär</small></span></div>
+      <div class="ch-r rv"><span class="em" aria-hidden="true">🦒</span><span class="k">-e</span><span class="ar">→</span><span class="v"><span class="die">die</span> <span lang="de">Giraffe</span><small>но der Affe, der Löwe, der Hase</small></span></div>
+      <div class="ch-r rv"><span class="em" aria-hidden="true">🐺</span><span class="k">много</span><span class="ar">→</span><span class="v">всегда <span class="die">die</span><small>die Wölfe, die Mäuse</small></span></div>
+      <div class="ch-r rv"><span class="em" aria-hidden="true">🦘</span><span class="k">иностранец</span><span class="ar">→</span><span class="v">мн. ч. на -s<small>die Kängurus, die Zebras</small></span></div>
+      <div class="ch-r rv"><span class="em" aria-hidden="true">🐣</span><span class="k">детёныш</span><span class="ar">→</span><span class="v"><span class="das">das</span> <span lang="de">Kalb</span><small>кроме der Welpe</small></span></div>
+      <div class="ch-r rv"><span class="em" aria-hidden="true">🐕</span><span class="k">haben</span><span class="ar">→</span><span class="v" lang="de">einen Hund, eine Katze, ein Kaninchen<small lang="ru">мужик на -e: den Affen</small></span></div>
     </div>
     <p class="aph rv">Слово без артикля как собака без поводка. <span>Вроде твоя, а убежит.</span></p>
   </div>
 </section>
 
 <section class="sec sand" id="ex" data-toc="10 упражнений">
+  <img class="prop sm-hide" src="media/o-surf.webp" alt="" aria-hidden="true" style="right:-16px;top:60px;width:clamp(44px,5vw,70px);animation-delay:-1.5s" loading="lazy">
   <div class="wrap">
     <div class="sec-head"><span class="num-badge">14</span><h2 class="h2 rv">10 упражнений <em>с разбором</em></h2>
       <p class="sub rv">Разные типы. Ошибся? Читай разбор. Там всё объяснено тем же языком.</p></div>
-    <div class="qz" id="qz" aria-live="polite"></div>
+    <div class="qz-box" id="qzBox" style="position:relative;max-width:820px;margin-top:70px"><img class="mascot" id="mascot" src="media/t-eule.webp" alt="" width="92" height="120"><div class="qz" id="qz" aria-live="polite"></div></div>
   </div>
 </section>
 
@@ -1193,10 +1282,11 @@ document.addEventListener('click', function(e){ var b = e.target.closest('[data-
 /* ---------- toc, menu, progress ---------- */
 var secs = $$('section[data-toc]');
 var toc = $('#toc'), route = $('#routeList');
+var STOPE = ['🦁','🏠','📖','🔍','🧩','🐺','👪','🔊','🦈','🐕','🦙','🫙','📝','🏆'];
 secs.forEach(function(s, i){
   var n = String(i + 1);
   var li = el('li'); li.innerHTML = '<a href="#' + s.id + '"><b>' + n + '</b>' + s.getAttribute('data-toc') + '</a>'; toc.appendChild(li);
-  if (i > 1) { var a = el('a', 'stop rv'); a.href = '#' + s.id; a.innerHTML = '<b>' + (i - 1) + '</b><span>' + s.getAttribute('data-toc') + '</span>'; route.appendChild(a); }
+  if (i > 1) { var a = el('a', 'stop rv'); a.href = '#' + s.id; a.innerHTML = '<span class="top"><b>' + (i - 1) + '</b><span class="se" aria-hidden="true">' + (STOPE[i - 2] || '🐾') + '</span></span><span>' + s.getAttribute('data-toc') + '</span>'; route.appendChild(a); }
 });
 var sheet = $('#sheet'), mb = $('#menuBtn');
 function openSheet(o){ sheet.classList.toggle('open', o); sheet.setAttribute('aria-hidden', o ? 'false' : 'true'); mb.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) $('.x', sheet).focus(); }
@@ -1365,8 +1455,9 @@ function playFlow(loop){
   fns.forEach(function(n){ n.classList.remove('hit','pass'); });
   var tick = function(){
     fns.forEach(function(n){ n.classList.remove('hit'); });
-    if (step < stopAt) { fns[step].classList.add('pass'); step++; fTimer = setTimeout(tick, reduce ? 0 : 520); return; }
+    if (step < stopAt) { var pp = $('#flowPtr'); if (pp) pp.style.top = (fns[step].offsetTop + fns[step].offsetHeight / 2 - 14) + 'px'; fns[step].classList.add('pass'); step++; fTimer = setTimeout(tick, reduce ? 0 : 520); return; }
     fns[stopAt].classList.add('hit');
+    var ptr = $('#flowPtr'); if (ptr) ptr.style.top = (fns[stopAt].offsetTop + fns[stopAt].offsetHeight / 2 - 14) + 'px';
     fa.innerHTML = '<span class="chip-art ' + f[2] + '">' + f[2] + '</span>';
     var note = $('.out', fns[stopAt]); note.setAttribute('title', f[3]);
     fw.parentNode.setAttribute('data-note', f[3]);
@@ -1489,12 +1580,12 @@ function drawSnd(){
     var b = el('button', 'snd'); b.type = 'button';
     var art = s[3].split(' ');
     b.setAttribute('data-say', s[3] + ' ' + s[4] + '. ' + s[2].charAt(0).toUpperCase() + s[2].slice(1) + '!');
-    b.innerHTML = '<span class="e" aria-hidden="true">' + s[0] + '</span><span class="on"' + (sMode === 'de' ? ' lang="de"' : '') + '>' + (sMode === 'de' ? s[2] : s[1]) + '</span><span class="vb" lang="de"><span class="' + art[0].toLowerCase() + '">' + art[0] + '</span> ' + art[1] + ' <b class="end">' + s[4] + '</b><small lang="ru">' + s[5] + '</small></span>';
+    b.innerHTML = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="e" aria-hidden="true">' + s[0] + '</span><span class="on"' + (sMode === 'de' ? ' lang="de"' : '') + '>' + (sMode === 'de' ? s[2] : s[1]) + '</span><span class="vb" lang="de"><span class="' + art[0].toLowerCase() + '">' + art[0] + '</span> ' + art[1] + ' <b class="end">' + s[4] + '</b><small lang="ru">' + s[5] + '</small></span>';
     sndBox.appendChild(b);
   });
 }
 drawSnd();
-sndBox.addEventListener('click', function(e){ var b = e.target.closest('.snd'); if (!b) return; $$('.snd', sndBox).forEach(function(x){ x.classList.remove('play'); }); b.classList.add('play'); if (G) gsap.fromTo(b, {rotation:-3}, {rotation:0, duration:.5, ease:'elastic.out(1,.4)'}); });
+sndBox.addEventListener('click', function(e){ var b = e.target.closest('.snd'); if (!b) return; $$('.snd', sndBox).forEach(function(x){ x.classList.remove('play'); }); b.classList.add('play'); clearTimeout(b._t); b._t = setTimeout(function(){ b.classList.remove('play'); }, 2600); if (G) gsap.fromTo(b, {rotation:-3}, {rotation:0, duration:.5, ease:'elastic.out(1,.4)'}); });
 $$('.mode button').forEach(function(b){ b.addEventListener('click', function(){ sMode = b.getAttribute('data-m'); $$('.mode button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); drawSnd(); if (G) gsap.fromTo('.snd .on', {yPercent:-50, rotation:-6}, {yPercent:0, rotation:0, duration:.45, stagger:.03, ease:'back.out(3)'}); }); });
 
 /* ---------- предатели рода ---------- */
@@ -1612,6 +1703,7 @@ function drawQ(){
 }
 function resolve(ok, given){
   if (answered) return; answered = true; if (ok) qOk++;
+  var mc = $('#mascot'); if (mc) { mc.classList.remove('yay','nope'); void mc.offsetWidth; mc.classList.add(ok ? 'yay' : 'nope'); }
   var q = Q[qi], why = $('#qwhy');
   var right = q.t === 'in' ? 'die ' + q.a : (q.t === 'or' ? q.a : q.o[q.a]);
   why.innerHTML = '<b class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Верно.' : 'Правильно: ' + right) + '</b>' + q.w;
