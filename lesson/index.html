@@ -638,6 +638,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:14px}
 .wc img{transition:rotate .3s,scale .3s}
 .wc:hover img{rotate:8deg;scale:1.08}
 .panel .pst{position:absolute;right:12px;top:12px;width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.hero .pic{display:none}
+@media(max-width:699px){
+  .hero{display:block;min-height:0;padding:0 0 46px;background:var(--sky-2)!important}
+  .hero .shade{display:none}
+  .hero .pic{display:block;width:100%;height:min(44vh,330px);object-fit:cover;object-position:16% 55%}
+  .hero .wrap{padding-top:24px}
+  .hero .stk{display:none}
+}
 .hero .s3{width:clamp(80px,10vw,130px);left:52%;top:14%;animation-delay:-3.5s}
 @media(max-width:899px){.hero .s3{display:none}}
 
@@ -748,9 +756,9 @@ html.js .rv:not(.in){transform:translateY(26px)}
 <main>
 <section class="hero" id="hero" style="background-image:url('../media/bg-beach.webp')">
   <div class="shade"></div>
+  <img class="pic" src="../media/bg-beach.webp" alt="Пляж со спасательной вышкой, собакой-спасателем, черепахой и крабом" width="1280" height="720" fetchpriority="high">
   <img class="stk s1" src="../media/t-fuchs.webp" alt="" width="320" height="375">
   <img class="stk s2" src="../media/t-pinguin.webp" alt="" width="320" height="373">
-  <img class="stk s3" src="../media/t-katze.webp" alt="" width="320" height="369">
   <div class="wrap">
     <span class="script">Добро пожаловать в зоопарк</span>
     <h1 class="h1" lang="de">Tie<span>re</span></h1>
